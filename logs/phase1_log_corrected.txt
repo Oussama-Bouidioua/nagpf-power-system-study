@@ -1,0 +1,134 @@
+============================================================
+NAGPF_Reference_Study_Rev1  |  PHASE 1 (CABLES)  |  LOG (CORRECTED, v2)
+Hypothetical facility. Not a design. Not for construction.
+Source of every number below: the ETAP reports LF_S1 and LF_S2 (Crystal reports exported as RTF, dated 17-12-2026),
+not screen readings. Items marked [not recorded] or [not done] have not been done or read yet.
+============================================================
+
+0. PROJECT AND SETTINGS
+- Project: NAGPF_Reference_Study_Rev1, saved in a local folder [path removed]
+- ETAP version: window title bar shows 19.0.1; report header shows 19.0.1C. Help > About exact build: [not recorded]
+- Frequency 50 Hz. Metric units. Study case type: Load Flow, Loading Category Design, Generation Category Design, Load Diversity None.
+- Method: Adaptive Newton-Raphson, precision 0.0001, max iterations 99. Converged in 3 iterations (S1 and S2).
+- Report settings: cable resistance temperature correction "Apply = Yes (Individual)"; cable resistances are listed at 75 C.
+  The printed branch Z% equals the value entered (no visible correction effect). Entered R values are datasheet 90 C values.
+- Transformer data in the report: tap 0, tolerance 0, type Dyn (Dyn is an ASSUMPTION, vector group TBD).
+- 100 MVA base for all branch Z% values.
+- Modelling rule confirmed: the field "No. of Conductors / Phase" (Info tab) applies parallel cables automatically.
+  Per-cable R and X are entered. No manual R/n division.
+
+1. REGRESSION TEST (Rev 1, NO cables) vs Rev 0 -- PASSED
+- S1: 30 kV A flow 2677 kW + j1549 kvar; 30 kV B 559.9 kW + j337.9 kvar; total ~3.237 MW / 1.887 Mvar / ~3.747 MVA (Rev 0: 3.746 MVA)
+- S1 bus voltages: 5.5 kV A 97.76%; 0.4 kV A 95.28%; 0.4 kV B 96.92% (all equal to Rev 0)
+- S2: GRID_FEEDER_B 3236.9 kW + j1886.9 kvar (~3.747 MVA); 0.4 kV A 95.28%, 0.4 kV B 96.92% (equal to Rev 0)
+- S3: I"k at 5.5 kV bus A = 9.565 kA at -83.8 deg; 30 kV feeder contribution 1.424 kA; V30kV_A during fault ~28.12 kV (equal to Rev 0)
+
+2. CABLE ENTRIES (verified against the report's Branch Connections and Line/Cable input tables)
+ID  | Tag            | From -> To (ETAP nodes)              | L (m) | n | R (ohm/km) | X (ohm/km) | Report R% / X% / Z% (100 MVA)
+C01 | CBL_GRIDA_30KV | Bus1 -> NAGPF_30KV_BUS_A             | 1000  | 1 | 0.2470 | 0.1250 | 2.74 / 1.39 / 3.08
+C02 | CBL_GRIDB_30KV | Bus2 -> NAGPF_30KV_BUS_B             | 1000  | 1 | 0.2470 | 0.1250 | 2.74 / 1.39 / 3.08
+C03 | CBL_TR30A_PRI  | NAGPF_30KV_BUS_A -> Bus4             | 30    | 1 | 0.2470 | 0.1250 | 0.08 / 0.04 / 0.09
+C04 | CBL_TR30B_PRI  | NAGPF_30KV_BUS_B -> Bus3             | 30    | 1 | 0.2470 | 0.1250 | 0.08 / 0.04 / 0.09
+C05 | CBL_TR30A_SEC  | Bus5 -> NAGPF_5P5KV_BUS_A            | 30    | 2 | 0.1280 | 0.0930 | 0.63 / 0.46 / 0.78
+C06 | CBL_TR30B_SEC  | Bus6 -> NAGPF_5P5KV_BUS_B            | 30    | 2 | 0.1280 | 0.0930 | 0.63 / 0.46 / 0.78
+C07 | CBL_NAG001     | NAGPF_5P5KV_BUS_A -> Bus8 (NAG_001)  | 150   | 1 | 0.2470 | 0.1030 | 12.25 / 5.11 / 13.27
+C08 | CBL_NAG002A    | NAGPF_5P5KV_BUS_A -> Bus9 (NAG_002A) | 100   | 1 | 0.3420 | 0.1070 | 11.31 / 3.54 / 11.85
+C09 | CBL_NAG002B    | NAGPF_5P5KV_BUS_B -> Bus10 (NAG_002B)| 100   | 1 | 0.3420 | 0.1070 | 11.31 / 3.54 / 11.85
+C10 | CBL_TR04A_PRI  | NAGPF_5P5KV_BUS_A -> Bus11           | 50    | 1 | 0.3420 | 0.1070 | 5.65 / 1.77 / 5.92
+C11 | CBL_TR04B_PRI  | NAGPF_5P5KV_BUS_B -> Bus12           | 50    | 1 | 0.3420 | 0.1070 | 5.65 / 1.77 / 5.92
+C12 | CBL_TR04A_SEC  | Bus13 -> NAGPF_0P4KV_BUS_A           | 15    | 3 | 0.0663 | 0.0800 | 20.72 / 25.00 / 32.47
+C13 | CBL_TR04B_SEC  | Bus14 -> NAGPF_0P4KV_BUS_B           | 15    | 3 | 0.0663 | 0.0800 | 20.72 / 25.00 / 32.47
+C14 | CBL_NAG003     | NAGPF_0P4KV_BUS_B -> Bus15 (NAG_003) | 60    | 2 | 0.1294 | 0.0800 | 242.63 / 150.00 / 285.25
+C15 | CBL_NAG004A    | NAGPF_0P4KV_BUS_A -> Bus16           | 40    | 1 | 0.3428 | 0.0800 | 857.00 / 200.00 / 880.03
+C16 | CBL_NAG004B    | NAGPF_0P4KV_BUS_B -> Bus17           | 40    | 1 | 0.3428 | 0.0800 | 857.00 / 200.00 / 880.03
+C17 | CBL_NAG005     | NAGPF_0P4KV_BUS_A -> Bus18           | 30    | 1 | 2.3335 | 0.0800 | 4375.31 / 150.00 / 4377.88
+C18 | CBL_NAG006     | NAGPF_0P4KV_BUS_A -> Bus19           | 50    | 2 | 0.1002 | 0.0800 | 156.56 / 125.00 / 200.34
+C19 | CBL_NAG007     | NAGPF_0P4KV_BUS_B -> Bus20 (NAG_007) | 50    | 1 | 0.1970 | 0.0800 | 615.63 / 250.00 / 664.45
+C20 | CBL_NAG008     | NAGPF_0P4KV_BUS_B -> Bus21 (NAG_008) | 40    | 1 | 0.6686 | 0.0800 | 1671.50 / 200.00 / 1683.42
+Check: all 20 Z% values equal R*L/(n*Zbase) and X*L/(n*Zbase). No mismatch found.
+Corrections recorded:
+- C07: X was entered as 0 first, then corrected to 0.103. Only the final reports (X = 0.103) are used below.
+- C12: X% was 20.72% (X had been entered as 0.0663, a copy of R). Corrected to 0.080; the final report shows X% 25.00%, Z% 32.47%.
+- C09: listed twice in the previous log. Only one cable exists (CBL_NAG002B).
+
+3. MODEL STRUCTURE (from the report)
+- Buses: 26 in the report (S1: 2 swing + 24 load; S2: 1 swing + 25 load). Not "25".
+- Junction buses created by ETAP: Bus1-Bus6, Bus8-Bus21 (20 buses) plus the 6 named buses = 26.
+- Bus7 does NOT exist in the report. The "Bus7" label seen on the diagram is not a calculated element. [not recorded]
+- Branches: S1 = 24 (4 transformers + 20 cables). S2 = 25 (the 25th is the tie breaker CB_30KV_COUPLER, closed).
+- Junction-bus nominal voltages in the report are consistent with their position (30 kV / 5.5 kV / 0.4 kV): verified from the Bus Input Data table.
+- Static loads are in the "Constant Z" column of Bus Input Data (NAG_006 0.400 MW, NAG_007 0.150, NAG_008 0.060). Motors are Constant kVA.
+
+4. S1 LOAD FLOW (coupler open, both feeders in service) -- FROM REPORT LF_S1
+Named buses, voltage %:
+- NAGPF_30KV_BUS_A 99.905 | NAGPF_30KV_BUS_B 99.980
+- NAGPF_5P5KV_BUS_A 97.631 | NAGPF_5P5KV_BUS_B 99.475
+- NAGPF_0P4KV_BUS_A 94.954 | NAGPF_0P4KV_BUS_B 96.636
+Selected junction buses: Bus13 (TR04A secondary) 95.137 | Bus14 96.835 | Bus16 (NAG_004A) 93.954 | Bus18 (NAG_005) 93.786 | Bus19 (NAG_006) 94.073
+Branch currents (A): GRID_FEEDER_A 59.6 | GRID_FEEDER_B 12.7 | CBL_TR30A_SEC 325.3 | NAG_001 225.9 | NAG_002A 37.4 | TR5P5_0P4_A primary 62.3
+  | TR04A secondary 856.2 | NAG_004A 171.9 | NAG_005 44.8 | NAG_006 639.5 | 5.5 kV B -> TR04B 69.0 | TR04B secondary 949.3
+  | NAG_003 627.7 | NAG_007 230.4 | NAG_008 92.1
+Totals: swing sources 3.245 MW / 1.892 Mvar / 3.756 MVA, PF 86.39% lagging. Motors 2.654 MW / 1.394 Mvar. Static 0.546 MW / 0.313 Mvar.
+  Apparent losses 0.045 MW / 0.186 Mvar. System mismatch 0. Iterations 3.
+Transformer loading (input): TR5P5_0P4_A 0.579 MVA 57.9% | TR5P5_0P4_B 0.654 MVA 65.4% | TR30_5P5_A 3.096 MVA 60.1% of 5.153 | TR30_5P5_B 0.658 MVA 12.8%
+Cable voltage drops (ETAP, % of bus voltage): CBL_GRIDA 0.10 | NAG001 0.28 | NAG003 1.24 | NAG004A 1.00 | NAG005 1.17 | NAG006 0.88
+  | NAG007 1.06 | NAG008 1.02 | TR04A_SEC 0.18 | TR04B_SEC 0.20 | TR30A_SEC 0.02
+Alerts (ETAP alert settings: bus under-voltage critical 95.0%, marginal 98.0%; read from the alert-settings page, confirm):
+- CRITICAL: Bus16 94.0% | Bus18 93.8% | Bus19 94.1% | NAGPF_0P4KV_BUS_A 95.0% printed (0.380 kV; actual 94.954%)
+- MARGINAL: Bus8, Bus9, Bus11, Bus5, NAGPF_5P5KV_BUS_A (97.3-97.7%); Bus13, Bus15, Bus20, Bus21 (95.1-95.6%); NAGPF_0P4KV_BUS_B, Bus14, Bus17 (96.6-96.8%)
+Finding (recorded as is, no change made to cables or transformers): NAGPF_0P4KV_BUS_A is 94.954%, i.e. 0.046 point BELOW the 95% screening limit.
+  Motor and static load terminals on 0.4 kV bus A are at 93.8-94.1%.
+Note: ETAP branch loading shows only transformers; cable ampacity is not defined in ETAP, it is checked in the workbook (Cable_Schedule).
+
+5. S2 LOAD FLOW (GRID_FEEDER_A out, CB_30KV_COUPLER closed) -- FROM REPORT LF_S2
+Report file facts: header says "Study Case: S1" and output file "LF_S1.lfr" although the content is S2 (1 swing bus at Bus2, tie breaker present).
+  Action: give the S2 study case its own ID and its own output file name. [not recorded]
+Named buses, voltage %:
+- NAGPF_30KV_BUS_A 99.885 | NAGPF_30KV_BUS_B 99.885
+- NAGPF_5P5KV_BUS_A 97.610 | NAGPF_5P5KV_BUS_B 99.380
+- NAGPF_0P4KV_BUS_A 94.934 | NAGPF_0P4KV_BUS_B 96.540
+Selected junction buses: Bus13 95.116 | Bus14 96.739 | Bus16 93.934 | Bus18 93.765 | Bus19 94.053
+Branch currents (A): swing Bus2 / CBL_GRIDB_30KV 72.3 | tie CB_30KV_COUPLER 59.6 | TR30B primary 12.7 | CBL_TR30A_SEC 325.3 | NAG_001 226.0 | NAG_002A 37.4
+  | TR04A primary 62.3 | TR04A secondary 856.1 | NAG_004A 172.0 | NAG_005 44.8 | NAG_006 639.4 | TR04B secondary 949.6 | NAG_003 628.3 | NAG_007 230.2 | NAG_008 92.0
+Totals: 3.245 MW / 1.892 Mvar / 3.757 MVA, PF 86.4% lagging. Motors 2.654 MW. Static 0.546 MW / 0.312 Mvar. Apparent losses 0.046 MW / 0.186 Mvar.
+Transformer loading: TR5P5_0P4_A 57.9% | TR5P5_0P4_B 65.4% | TR30_5P5_A 60.1% | TR30_5P5_B 12.8%
+CRITICAL alerts: Bus16 93.9% | Bus18 93.8% | Bus19 94.1% | NAGPF_0P4KV_BUS_A 94.9% (0.380 kV)
+Earlier S2 numbers 95.119% / 96.739% correspond to the nodes Bus13 / Bus14 (transformer-secondary junctions), not to NAGPF_0P4KV_BUS_A / _B.
+  Always read the named bus rows. [Earlier 95.03% for S1 came from an earlier model state; the final report value is 94.954%.]
+S1 vs S2: 0.4 kV bus A -0.020 point | 0.4 kV bus B -0.096 | 5.5 kV bus A -0.021 | 5.5 kV bus B -0.095 | 30 kV buses 99.885 (feeder cable C02 drop 0.12%).
+
+6. PARALLEL CABLES (Section 3A) -- RESULT
+Rule that works in this ETAP: per-cable R and X plus "No. of Conductors / Phase" = n. ETAP divides the impedance by n.
+Evidence (branch Z% in the report equals R*L/(n*Zbase), and S1 drops match the workbook "parallel applied" column):
+Cable | n | S1 current (A) | ETAP drop (%) | Verdict
+C05 | 2 | 325.3 | 0.02 | applies n
+C06 | 2 | 69.0  | 0.01 | applies n
+C12 | 3 | 856.2 | 0.18 | applies n (not applied would be about 0.52)
+C13 | 3 | 949.3 | 0.20 | applies n
+C14 | 2 | 627.7 | 1.24 | applies n
+C18 | 2 | 639.5 | 0.88 | applies n
+
+7. COMPARISON WITH HAND EXPECTATION (workbook / plan section 4)
+Quantity | Hand | ETAP final report | Comment
+30 kV A current S1 | 59.5 A | 59.6 A | match
+GRID_FEEDER_B current S2 | 72.1 A | 72.3 A | match
+5.5 kV bus A voltage S1 | 97.63% | 97.631% | match
+0.4 kV bus A voltage S1 | about 94.95% | 94.954% | match
+0.4 kV bus B voltage S1 | about 96.67% | 96.636% | within 0.04 point
+NAG_003 current S1 | 598.8 A / 0.954 = 627.7 A | 627.7 A | match (constant-power motor at reduced voltage)
+Not yet compared: S3 values (pending).
+
+8. S3 SHORT CIRCUIT WITH CABLES -- [not done]
+- Same IEC 60909 study-case settings as Rev 0. Settings: standard edition [not recorded], voltage factor option [not recorded], method [not recorded].
+- Verified quantities to record: I"k [not recorded] | Sk" [not recorded] | utility + TR30 contribution [not recorded] | motor contributions [not recorded]
+  (Rev 0: 9.565 kA | 91.12 MVA | 7.768 kA | about 1.80 kA; hand expectation with cables: about 9.4-9.5 kA total, about 7.65 kA utility branch)
+- Unresolved Rev 0 items: record exactly as printed, give no explanation:
+  Ik [not recorded] | Ith [not recorded] | ip [not recorded] | kappa and X/R as labelled [not recorded] | method option as labelled [not recorded]
+
+9. OPEN ITEMS BEFORE S3
+- Give S1, S2, S3 separate study-case IDs and separate output file names (S2 report currently prints "S1" and LF_S1.lfr).
+- Diagram screenshot for S2 showing the coupler closed and Feeder A out of service. [not recorded]
+- Help > About exact ETAP build. [not recorded]
+- Bus7 label on the diagram. [not recorded]
+- Workbook sheet Parallel_Check: ETAP values not entered there; see section 6.
+============================================================

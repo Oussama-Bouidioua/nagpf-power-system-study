@@ -1,0 +1,34 @@
+NOTE: hand values in this log are from the first hand version. The current hand values are in the Phase 4 workbook v2.
+
+# NAGPF Rev 1 — Phase 4 Short-Circuit Log (Final)
+Timestamp: 2026-12-18 20:08 CET (UTC+1)
+Model: Rev 1 working copy (OLV1, Study Case: S3; 00_Rev0_reference preserved; Phase 1 closure deferred)
+Standard & Verified S3 Settings: IEC 60909, 3-Phase, Method C, 50 Hz, Design | User-Defined c: <1 kV = 1.05, 1.001–230 kV = 1.1, >230 kV = 1.1 | Cmax Z Adj = 1.05
+Acceptance Criterion: ±2.0% on I"k (no model/input edits performed to force match)
+
+## Run 1 — Configuration S1 (Coupler Open, Both Feeders In Service, NAG_002B & NAG_004B OFF)
+- V0 (NAGPF_5P5KV_BUS_A — baseline): Hand 9.429 kA | ETAP 9.432 kA | Diff -0.03% | PASS
+- A1 (NAGPF_30KV_BUS_A): Hand 9.185 kA | ETAP 9.169 kA | Diff -0.18% | PASS
+- A2 (NAGPF_30KV_BUS_B): Hand 8.943 kA | ETAP 8.944 kA | Diff +0.01% | PASS
+- A3 (NAGPF_5P5KV_BUS_B): Hand 7.908 kA | ETAP 7.921 kA | Diff +0.16% | PASS
+- A4 (NAGPF_0P4KV_BUS_A — re-run & RTF verified): Hand 35.765 kA | ETAP 22.103 kA | Diff -38.20% | FLAG / OUT OF TOLERANCE
+- A5 (NAGPF_0P4KV_BUS_B): Hand 24.509 kA | ETAP 24.096 kA | Diff -1.69% | PASS
+
+## Run 2 — Configuration S1C (Coupler Closed, Both Feeders In Service, NAG_002B & NAG_004B OFF)
+- A6 (NAGPF_30KV_BUS_A): Hand 18.128 kA | ETAP 18.113 kA | Diff -0.08% | PASS
+- A7 (NAGPF_5P5KV_BUS_A): Hand 10.080 kA | ETAP 10.085 kA | Diff +0.05% | PASS
+
+## A4 Audit Findings (RTF Reports + S3 Settings, 18/12/2026)
+- Bus Fault Summary (NAGPF_0P4KV_BUS_A): I"k = 22.103 kA | Peak (ip) = 47.500 kA | Steady State = 19.940 kA | c = 1.05 (UserDefined).
+- Branch Contributions: TR5P5_0P4_A / Bus13 = 20.675 kA (X/R 4.6) | NAG_004A (Bus16) = 1.147 kA (X/R 2.8) | NAG_005 (Bus18) = 0.304 kA (X/R 1.7) | Bus19 = 0.000 kA.
+- c-Factor Impact Assessment: c = 1.05 at <1 kV is intentionally configured in S3 and accounts for only a minor fraction (~-4.5% vs 1.10), not the -38.20% discrepancy.
+- Modeling / Gap Notes: NAG_001 (1800 kW, 5.5 kV on Bus8) does not appear as a direct 0.4 kV bus contribution in the RTF table; "3Phase ShortCircuit Duty Results" (Ith/Ithr) and "Load Terminal SC Report.rtf" are blank.
+- Prior Anomaly Note: Error 906-01 occurred once during an earlier unbalanced/zero-sequence check attempt; remained on 3-Phase IEC 60909 with zero model edits.
+
+## Sign-Off Status & Remaining Actions
+- Status: CHECKED (6/7 scenarios PASS; A4 FLAGGED for engineering reconciliation before Cable_Withstand update).
+- Remaining: Save log (Ctrl+S), archive RTF reports, reconcile A4 hand-calc vs. ETAP motor/impedance basis, and re-export populated Duty/Thermal report if required for formal sign-off.
+
+
+Load Flow (S1): NAGPF_0P4KV_BUS_A = 94.95% (undervoltage alert, matches ~94.954% ref); BUS_B = 96.64%
+Load Flow (S1): NAGPF_0P4KV_BUS_A = 94.954% (RTF verified, undervoltage alert); BUS_B = 96.636%–96.835%

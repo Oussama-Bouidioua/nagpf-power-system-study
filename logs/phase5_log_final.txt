@@ -1,0 +1,65 @@
+============================================================
+NAGPF_Reference_Study_Rev1 | PHASE 5 (MOTOR STARTING NAG_001) | LOG (FINAL, v2)
+Hypothetical facility. Not a design. Not for construction.
+Sources: ETAP reports MS_S1_NAG001_DOL.MS1S (Complete and Load Flow reports, 20-12-2026); my own hand calculation
+(NAGPF_Rev1_Phase5_Workbook.xlsx). The Acceleration report is a header page only (static analysis).
+Tags: [ETAP] read from the report | [HAND] my hand calculation | [CALC] arithmetic from ETAP values | [ASM] assumption
+============================================================
+
+0. SETTINGS
+- ETAP 19.0.1C, build 19.0.1.08619. 50 Hz, metric. Project NAGPF_Reference_Study_Rev1 (working copy). Configuration printed: Normal / Base (= the S1 configuration, coupler open, NAG_002B and NAG_004B off). [ETAP]
+- Study case printed in the reports: MS_S1_NAG001 (the exported files are named MS_S1_NAG001_DOL.*). Naming difference only.
+- Type: static motor starting. Prestart loading category: Design. Load diversity: none. Solver: adaptive Newton-Raphson. [ETAP]
+- Event EV_START: start of NAG_001 at T = 0.000 s, direct on line (DOL). Total simulation time 3 s. Errors 2500 and 2501 appeared earlier and were cleared by defining the event at 0 s and the simulation time of 3 s. [ETAP]
+- Fallback (constant-impedance load flow) not used.
+- Utility: GRID_FEEDER_A and B printed as 500 MVA, R 9.95 %, X 99.50 % (on the grid's own 500 MVA base). Utility impedance IS included in the motor-starting run: grid terminal Bus1 falls from 100 % to 97.913 % at 213.1 A. [ETAP]
+- Alert limits printed for the starting-motor bus and for the motor terminal voltage: critical 80 %, marginal 90 %. The limits of the other bus groups are not legible in the exported text. [ETAP]
+
+1. MOTOR DATA AS PRINTED
+- NAG_001: 1800 kW, 5.5 kV, FLA 219.9 A, power factor 89.5 %, efficiency 96.0 %, locked-rotor current 600 %, locked-rotor power factor 12.21 %. [ETAP]
+- The Rev 0 kit and the hand calculation use a starting power factor of 0.16. The ETAP model has 12.21 %. Effect on the result: negligible (hand 83.71 % against 83.73 %). Source of 12.21 %: not identified (not present in exported RTF reports; Imp tab screenshot not attached). The model was not edited.
+
+2. PRESTART (T = 0.000-)
+- NAG_001 flow at Bus8 = 0 MW (the motor is at rest before the event). GRID_FEEDER_A current 18.3 A (59.6 A in the S1 load flow). [ETAP]
+- Voltages: Bus4 (30 kV side) 99.970 % | NAGPF_5P5KV_BUS_A about 99.22 % | NAGPF_0P4KV_BUS_A 96.522 %. [ETAP]
+- Hand check: the S1 load flow with the NAG_001 current removed gives 99.46 % (5.5 kV bus A) and 96.73 % (0.4 kV bus A); ETAP 99.22 % and 96.52 %, difference about 0.2 point. These prestart values are therefore not meant to equal the S1 load flow (97.631 % and 94.954 %). [HAND/CALC]
+- Other-load model (from Bus Input Data and the flows): motors constant kVA, static loads NAG_006 to NAG_008 constant Z. [ETAP, verified]
+
+3. START (T = 0.000+)
+- NAG_001 current 1094.5 A (1.056 MW, 8.584 Mvar, power factor 12.2 %). [ETAP]
+- Bus8 (motor terminal) 82.947 % (4.562 kV) | NAGPF_5P5KV_BUS_A 83.640 % (4.600 kV) | Bus5 83.704 % | NAGPF_30KV_BUS_A 97.704 % | GRID_FEEDER_A 213.1 A. [ETAP]
+- NAGPF_0P4KV_BUS_A 81.137 % (0.325 kV) | Bus13 81.307 %. [ETAP]
+- LV terminals: Bus16 (NAG_004A) 79.961 % | Bus18 (NAG_005) 79.762 % | Bus19 (NAG_006) 80.383 %. [ETAP]
+- Side B unaffected: 30 kV 99.980 %, 5.5 kV 99.475 %, 0.4 kV 96.636 %. [ETAP]
+
+4. POST-START (T = 3.000+)
+- NAGPF_5P5KV_BUS_A 97.380 % | NAGPF_0P4KV_BUS_A 94.707 % | NAGPF_30KV_BUS_A 99.658 % | Bus8 97.094 % | NAG_001 226.5 A | GRID_FEEDER_A 59.7 A. [ETAP]
+- Offset against the S1 load flow: 30 kV A -0.247, 5.5 kV A -0.251, 0.4 kV A -0.247 point. The same offset at the three levels places its origin upstream of the 30 kV bus; this is consistent with the utility impedance being included in the motor-starting run and ignored in the load flow (inference from the numbers, not a printed statement). [CALC]
+
+5. ALERTS
+- Critical under-voltage: Bus5, Bus8, Bus9, Bus11, NAGPF_5P5KV_BUS_A (82.9 to 83.7 %) and Bus13, Bus16, Bus18, Bus19, NAGPF_0P4KV_BUS_A (79.8 to 81.3 %). Marginal alert on NAG_001 (82.9 %). After the start the 0.4 kV buses stay marginal (about 94.7 % and below). [ETAP]
+- These ETAP alerts use ETAP alert limits, not my assumed criteria.
+
+6. COMPARISON WITH HAND (tolerance 3 percentage points, no input forced)
+Quantity | Hand | ETAP | Difference (points) | Status
+NAG_001 terminals (Bus8) | 83.0 % | 82.95 % | -0.05 | agrees
+NAGPF_5P5KV_BUS_A | 83.7 % | 83.64 % | -0.06 | agrees
+NAGPF_0P4KV_BUS_A | 81.4 % (approx) | 81.14 % | -0.26 | agrees
+NAG_001 start current | 1095 A | 1094.5 A | -0.05 % | agrees
+Prestart voltages are not compared (different state, see section 2).
+
+7. AGAINST THE ASSUMED CRITERIA (ASM: minimum 80 %, preferred 85 %)
+- NAG_001 terminals 82.9 %: between minimum and preferred.
+- NAGPF_5P5KV_BUS_A 83.6 %: between minimum and preferred.
+- NAGPF_0P4KV_BUS_A 81.1 %: passes the minimum.
+- Two LV load terminals fall slightly under 80 %: Bus16 79.96 % and Bus18 79.76 %. Recorded as a finding; no cable or setting was changed.
+- Starting torque, acceleration time: not assessed (locked-rotor torque, load torque and inertia are TBD).
+
+8. CLOSURE
+- Hand and ETAP agree on all four compared quantities. Phase 5 numerical comparison: COMPLETE.
+- Imp-tab source for 12.21 % locked-rotor power factor: not identified (not present in exported RTF reports; Imp tab screenshot not attached).
+- Rev 0 untouched check (S1 in 00_Rev0_reference: 0.4 kV bus A 95.28 %, total 3.746 MVA): unverified from exported reports only — confirm manually on disk before archive.
+- Rating tab of TR5P5_0P4_A and TR5P5_0P4_B (derating): not in exported RTF; Complete report lists 1.000 MVA, Z=6.00%, Dyn only — verify Rating tab in ETAP.
+- Optional, not done: MS case for S2.
+- Phase 5 status: CLOSED. Ready to proceed to Phase 6.
+============================================================

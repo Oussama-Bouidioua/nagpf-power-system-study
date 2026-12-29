@@ -1,0 +1,89 @@
+================================================================================
+PHASE 6 FINAL LOG — NAGPF_Reference_Study_Rev1_P6
+================================================================================
+Project:        NAGPF_Reference_Study_Rev1_P6 (cloned from Rev 1)
+Base Reference: NAGPF_Reference_Study_Rev1 (30/5.5/0.4 kV, 50 Hz)
+Configuration:  Base / Normal | CB_30KV_COUPLER: Open
+Baseline Ref:   GRID_FEEDER_A/B = 500 MVAsc (X/R = 10) | TR30_5P5_A/B Vk = 8%
+                S1 Baseline: 5.5 kV A ~ 97.63% | 0.4 kV A ~ 94.95% | 0.4 kV B ~ 96.64%
+                Note: 94.934% and 96.540% are S2 baseline reference values, not R5 expectations.
+Scope:          Core runs completed (R1, R2, R3, R5). Optional runs (R4, R6) excluded.
+Date:           23-12-2026
+Restoration:    Verified (500 MVAsc, Vk = 8%, NAG_006/007/008 In Service, Lump1/2/3 removed)
+
+--------------------------------------------------------------------------------
+[R1 - SC_P6_R1_Sk250 | GRID_FEEDER_A/B = 250 MVAsc, X/R = 10]
+--------------------------------------------------------------------------------
+- 3-Phase Short Circuit I"k [ETAP]:
+  * NAGPF_30KV_BUS_A  = 4.902 kA  (Hand ref: 4.90 kA,  +0.04%)
+  * NAGPF_5P5KV_BUS_A = 8.458 kA  (Hand ref: 8.45 kA,  +0.09%)
+  * NAGPF_0P4KV_BUS_A = 21.706 kA (Hand ref: 21.67 kA, +0.17%)
+  * NAGPF_0P4KV_BUS_B = 23.537 kA (Hand ref: 23.39 kA, +0.63%)
+- Motor Starting NAG_001 (MS_S1_NAG001, TBegin = 0) [ETAP]:
+  * Bus8 / NAG_001 (Motor terminals) = 81.2% (4.468 kV)  [Hand ref: ~81.3%]
+  * Bus11 (adjacent node, NOT named 5.5 kV Bus) = 81.9% (4.503 kV)  [Hand ref: ~82.1%]
+  * Bus13 (adjacent node, NOT named 0.4 kV Bus) = 79.6% (0.318 kV)  [Hand ref: ~79.8%]
+  * Note: NAGPF_0P4KV_BUS_A lies downstream of Bus13, so its voltage is lower.
+- Baseline Check & Restore to 500 MVAsc: Verified.
+
+--------------------------------------------------------------------------------
+[R2 - SC_P6_R2_Sk1500 | GRID_FEEDER_A/B = 1500 MVAsc, X/R = 10]
+--------------------------------------------------------------------------------
+- Naming Note: UI showed truncated SC_P6_R1_Sk2; archived as SC_P6_R2_Sk1500.
+- 3-Phase Short Circuit I"k [ETAP]:
+  * NAGPF_30KV_BUS_A  = 22.895 kA
+  * NAGPF_5P5KV_BUS_A = 10.255 kA
+  * NAGPF_0P4KV_BUS_A = 22.389 kA
+  * NAGPF_0P4KV_BUS_B = 24.486 kA
+- Motor Starting NAG_001 (MS_S1_NAG001, TBegin = 0) [ETAP]:
+  * Bus8 / NAG_001 (Motor terminals) = 84.1% (4.627 kV)  [Hand ref: ~84.1%]
+  * Bus11 (adjacent node, NOT named 5.5 kV Bus) = 84.8% (4.664 kV)  [Hand ref: ~84.9%]
+  * Bus13 (adjacent node, NOT named 0.4 kV Bus) = 82.5% (0.330 kV)  [Hand ref: ~82.6%]
+  * Note: NAGPF_0P4KV_BUS_A lies downstream of Bus13, so its voltage is lower.
+- Baseline Check & Restore to 500 MVAsc: Verified.
+
+--------------------------------------------------------------------------------
+[R3 - SC_P6_R3_Vk6 | 500 MVAsc, TR30_5P5_A & TR30_5P5_B Vk: 8% -> 6%]
+--------------------------------------------------------------------------------
+- Naming Note: UI showed truncated SC_P6_R2_Sk1; archived as SC_P6_R3_Vk6.
+- 3-Phase Short Circuit I"k [ETAP]:
+  * NAGPF_30KV_BUS_A  = 9.180 kA
+  * NAGPF_5P5KV_BUS_A = 11.375 kA
+  * NAGPF_0P4KV_BUS_A = 22.719 kA
+  * NAGPF_0P4KV_BUS_B = 24.926 kA
+- Load Flow S1 (Vk = 6%, 500 MVAsc) [ETAP]:
+  * NAGPF_30KV_BUS_A  = 29.97 kV (99.90%) | 59.4 A
+  * NAGPF_30KV_BUS_B  = 29.99 kV (99.97%) | 12.7 A
+  * NAGPF_5P5KV_BUS_A = 5.40 kV  (98.18%) | 323.9 A
+  * NAGPF_5P5KV_BUS_B = 5.48 kV  (99.64%) | 69.0 A
+  * NAGPF_0P4KV_BUS_A = 0.382 kV (95.50%) | 858.7 A  [Exceeds 95%; ref ~95.5%]
+  * NAGPF_0P4KV_BUS_B = 0.387 kV (96.75%) | 948.9 A
+- Load Flow S2: S2 not run.
+- Restore TR30_5P5_A/B Vk to 8%: Verified.
+
+--------------------------------------------------------------------------------
+[R5 - LF_P6_R5 | Lumped Load Workaround (Confirmed Mixed Model)]
+--------------------------------------------------------------------------------
+- Setup: NAG_006, NAG_007, NAG_008 set Out of Service; replaced with
+  Lump1 (0.471 MVA), Lump2 (0.167 MVA), Lump3 (0.0667 MVA) at 500 MVAsc, Vk = 8%.
+- Lump Composition Confirmation: NOT 100% Constant kVA. Confirmed: Lump1,
+  Lump2, and Lump3 all share the 80% Motor / 20% Static mix (Lump1 editor
+  screenshot verified: 0.32 MW / 0.198 Mvar motor + 0.08 MW / 0.05 Mvar static;
+  0.4 MW, 0.248 Mvar, PF 84.99%, 679.3 A; Load Type: 80% Constant kVA /
+  20% Constant Z).
+- Load Flow S1 [ETAP]:
+  * NAGPF_30KV_BUS_A  = 29.97 kV (99.90%) | 60.5 A
+  * NAGPF_30KV_BUS_B  = 29.99 kV (99.97%) | 13.0 A
+  * NAGPF_5P5KV_BUS_A = 5.37 kV  (97.64%)
+  * NAGPF_5P5KV_BUS_B = 5.47 kV  (99.45%) | 70.7 A
+  * NAGPF_0P4KV_BUS_A = 0.379 kV (94.75%)
+  * NAGPF_0P4KV_BUS_B = 0.386 kV (96.50%)
+- Load Flow S2: S2 not run.
+  (An unverified S2 capture showed the same values as S1 and was removed; 94.934% / 96.540% belong to S2 baseline, not R5.)
+- Cleanup & Baseline Restore: Removed Lump1/2/3, restored NAG_006/007/008 In Service.
+
+--------------------------------------------------------------------------------
+[R4, R6]
+--------------------------------------------------------------------------------
+- Status: Excluded (Optional in Phase 6 guide).
+================================================================================
