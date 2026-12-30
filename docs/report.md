@@ -464,20 +464,12 @@ Utility level, equipment impedances, cable lengths, loads, derating factors and 
 
 ## References
 
-Standards are listed as the methodological basis of the study.
+The short-circuit study in ETAP follows IEC 60909.
 
 - Eland Cables (N2XSEY, N2XH) and EES Cable: manufacturer cable datasheets.
-- IEC (2009) IEC 60038: IEC standard voltages. Geneva: IEC.
-
-- IEC (2009) IEC 60364-5-52: Selection and erection of electrical equipment – Wiring systems. Geneva: IEC.
 - IEC (2016) IEC 60909-0: Short-circuit currents in three-phase a.c. systems. Geneva: IEC.
 
-- IEEE (1993) IEEE Std 141: Recommended practice for electric power distribution for industrial plants. New York: IEEE.
-- IEEE (2001) IEEE Std 242: Recommended practice for protection and coordination of industrial and commercial power systems. New York: IEEE.
-
-- IEEE (2018) IEEE Std 1584: Guide for performing arc-flash hazard calculations. New York: IEEE.
 - NAGPF-E-001 to E-007, Rev 1. Electrical single-line diagrams and schedules, NAGPF facility Project drawing set.
-
 - Operation Technology, Inc. ETAP, version 19.0.1C [computer software].
 
 ## Appendix A. Hand Checks

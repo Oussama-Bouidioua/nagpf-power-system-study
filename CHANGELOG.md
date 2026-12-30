@@ -12,3 +12,4 @@
 | 2026-12-28 | Report, data, logs and drawings assembled; personal paths and file metadata removed | This repository |
 | 2026-12-28 | E-002 presentation image added to the README: labels repositioned, voltage levels coloured | This repository |
 | 2026-12-29 | Run R5 load model confirmed as 80/20 in the Phase 6 log; personal notes and superseded files removed; wording tidied; no result changed | Phase 6 log |
+| 2026-12-30 | Reference list reduced to the sources used; no result changed | This repository |
