@@ -1,4 +1,4 @@
-# NAGPF: electrical study of a hypothetical gas processing facility
+# North African Gas Processing Facility (NAGPF): electrical study of a hypothetical plant
 
 A personal study of a hypothetical onshore gas processing facility in the Algerian Sahara (30 / 5.5 / 0.4 kV, 50 Hz).
 It covers my ETAP runs for load flow, short circuit and motor starting, with hand checks, cable screening, essential-power hand sizing and seven AutoCAD sheets.
